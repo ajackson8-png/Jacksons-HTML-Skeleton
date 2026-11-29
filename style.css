@@ -649,3 +649,53 @@ a:focus-visible {
     outline: 3px solid #ffffff;
     outline-offset: 3px;
 }
+
+/* =====================================
+   MILESTONE 4 - JAVASCRIPT NAVIGATION
+===================================== */
+
+/* Hide mobile menu button on desktop */
+#menu-toggle {
+    display: none;
+    background-color: var(--purple-active);
+    color: #ffffff;
+    border: 2px solid var(--purple-bright);
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin: 10px auto;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Keyboard focus for menu button */
+#menu-toggle:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
+}
+
+/* Mobile navigation */
+@media screen and (max-width: 768px) {
+
+    #menu-toggle {
+        display: block;
+    }
+
+    #site-nav {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 10px;
+    }
+
+    #site-nav.nav-open {
+        display: flex;
+    }
+
+    #site-nav a {
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+}

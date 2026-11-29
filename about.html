@@ -13,7 +13,17 @@
     <header>
         <h1>About Me</h1>
 
-        <nav aria-label="Main navigation">
+        <!-- MOBILE MENU BUTTON -->
+        <button
+            id="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav">
+            Menu
+        </button>
+
+        <!-- MAIN NAVIGATION -->
+        <nav id="site-nav" aria-label="Main navigation">
             <a href="index.html">Home</a>
             <a href="projects.html">Projects</a>
             <a href="about.html" aria-current="page">About</a>
@@ -22,6 +32,7 @@
 
     <main id="main-content" tabindex="-1">
 
+        <!-- INTRODUCTION -->
         <section class="hero">
             <h2>Get to Know Me</h2>
             <p>
@@ -32,20 +43,31 @@
             </p>
         </section>
 
+        <!-- EDUCATION AND SPORTS -->
         <section class="about-layout">
 
+            <!-- EDUCATION AND COMPUTER PICTURE -->
             <article class="content-card">
                 <h2>Education</h2>
+
                 <p>
                     I am studying Information Technology and working
                     toward building a career in cybersecurity. I want
                     to continue improving my skills and learning more
                     about computers and technology.
                 </p>
+
+                <img
+                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
+                    alt="Computer and digital technology representing my interest in IT and cybersecurity"
+                    class="about-image"
+                >
             </article>
 
+            <!-- SPORTS AND TRACK PICTURE -->
             <article class="content-card">
                 <h2>Sports Background</h2>
+
                 <p>
                     Sports have been a big part of my life. I have
                     experience in track and football. During track,
@@ -55,13 +77,14 @@
 
                 <img
                     src="trackimage.jpeg"
-                    alt="Albert during his track and field experience"
+                    alt="Albert Jackson during his track and field experience"
                     class="about-image"
                 >
             </article>
 
         </section>
 
+        <!-- SKILLS -->
         <section class="content-card">
             <h2>My Skills</h2>
             <ul>
@@ -73,6 +96,7 @@
             </ul>
         </section>
 
+        <!-- GOALS -->
         <section class="content-card">
             <h2>My Goals</h2>
             <p>
@@ -83,6 +107,7 @@
             </p>
         </section>
 
+        <!-- CONTACT INFORMATION -->
         <section class="content-card">
             <h2>Contact Me</h2>
 
@@ -95,21 +120,25 @@
 
             <p>
                 LinkedIn:
-                <a href="https://www.linkedin.com/in/albert-jackson-43688a421"
-                   target="_blank"
-                   rel="noopener noreferrer">
+                <a
+                    href="https://www.linkedin.com/in/albert-jackson-43688a421"
+                    target="_blank"
+                    rel="noopener noreferrer">
                     Visit my LinkedIn profile
                 </a>
             </p>
         </section>
 
+        <!-- CONTACT FORM -->
         <section class="content-card">
             <h2>Send Me a Message</h2>
 
             <form id="contact-form" novalidate>
 
+                <!-- NAME -->
                 <div class="form-group">
                     <label for="full-name">Full Name</label>
+
                     <input
                         type="text"
                         id="full-name"
@@ -119,11 +148,18 @@
                         aria-describedby="name-error"
                         aria-invalid="false"
                     >
-                    <span id="name-error" class="form-error" aria-live="polite"></span>
+
+                    <span
+                        id="name-error"
+                        class="form-error"
+                        aria-live="polite">
+                    </span>
                 </div>
 
+                <!-- EMAIL -->
                 <div class="form-group">
                     <label for="email">Email Address</label>
+
                     <input
                         type="email"
                         id="email"
@@ -133,9 +169,15 @@
                         aria-describedby="email-error"
                         aria-invalid="false"
                     >
-                    <span id="email-error" class="form-error" aria-live="polite"></span>
+
+                    <span
+                        id="email-error"
+                        class="form-error"
+                        aria-live="polite">
+                    </span>
                 </div>
 
+                <!-- CONTACT REASON -->
                 <fieldset>
                     <legend>What would you like to contact me about?</legend>
 
@@ -146,6 +188,7 @@
                             name="reason"
                             value="School"
                             required
+                            aria-describedby="reason-error"
                         >
                         <label for="school">School</label>
                     </div>
@@ -156,6 +199,7 @@
                             id="career"
                             name="reason"
                             value="Career"
+                            aria-describedby="reason-error"
                         >
                         <label for="career">Career</label>
                     </div>
@@ -166,15 +210,22 @@
                             id="other"
                             name="reason"
                             value="Other"
+                            aria-describedby="reason-error"
                         >
                         <label for="other">Other</label>
                     </div>
 
-                    <span id="reason-error" class="form-error" aria-live="polite"></span>
+                    <span
+                        id="reason-error"
+                        class="form-error"
+                        aria-live="polite">
+                    </span>
                 </fieldset>
 
+                <!-- MESSAGE -->
                 <div class="form-group">
                     <label for="message">Your Message</label>
+
                     <textarea
                         id="message"
                         name="message"
@@ -183,12 +234,22 @@
                         aria-describedby="message-error"
                         aria-invalid="false"
                     ></textarea>
-                    <span id="message-error" class="form-error" aria-live="polite"></span>
+
+                    <span
+                        id="message-error"
+                        class="form-error"
+                        aria-live="polite">
+                    </span>
                 </div>
 
+                <!-- SUBMIT -->
                 <button type="submit">Submit Message</button>
 
-                <p id="form-status" role="status" aria-live="polite"></p>
+                <p
+                    id="form-status"
+                    role="status"
+                    aria-live="polite">
+                </p>
 
             </form>
         </section>
@@ -199,101 +260,8 @@
         <p>&copy; 2026 Albert Jackson. All rights reserved.</p>
     </footer>
 
-    <script>
-        const contactForm = document.getElementById("contact-form");
-        const formStatus = document.getElementById("form-status");
-
-        const fields = [
-            {
-                input: document.getElementById("full-name"),
-                error: document.getElementById("name-error"),
-                message: "Please enter your full name."
-            },
-            {
-                input: document.getElementById("email"),
-                error: document.getElementById("email-error"),
-                message: "Please enter a valid email address."
-            },
-            {
-                input: document.getElementById("message"),
-                error: document.getElementById("message-error"),
-                message: "Please enter a message."
-            }
-        ];
-
-        function clearFieldError(field) {
-            field.input.setAttribute("aria-invalid", "false");
-            field.error.textContent = "";
-        }
-
-        fields.forEach(function(field) {
-            field.input.addEventListener("input", function() {
-                clearFieldError(field);
-            });
-        });
-
-        contactForm.addEventListener("submit", function(event) {
-            event.preventDefault();
-
-            let firstInvalidField = null;
-            let hasErrors = false;
-
-            fields.forEach(function(field) {
-                const value = field.input.value.trim();
-                let valid = value !== "";
-
-                if (field.input.type === "email" && value !== "") {
-                    valid = field.input.validity.valid;
-                }
-
-                if (!valid) {
-                    hasErrors = true;
-                    field.input.setAttribute("aria-invalid", "true");
-                    field.error.textContent = field.message;
-
-                    if (!firstInvalidField) {
-                        firstInvalidField = field.input;
-                    }
-                } else {
-                    clearFieldError(field);
-                }
-            });
-
-            const selectedReason = document.querySelector(
-                'input[name="reason"]:checked'
-            );
-
-            const reasonError = document.getElementById("reason-error");
-
-            if (!selectedReason) {
-                hasErrors = true;
-                reasonError.textContent = "Please select a reason.";
-
-                if (!firstInvalidField) {
-                    firstInvalidField = document.getElementById("school");
-                }
-            } else {
-                reasonError.textContent = "";
-            }
-
-            if (hasErrors) {
-                formStatus.textContent = "Please fix the errors before submitting.";
-                firstInvalidField.focus();
-                return;
-            }
-
-            formStatus.textContent =
-                "Your form passed validation. This demonstration form does not send messages.";
-
-            contactForm.reset();
-
-            fields.forEach(function(field) {
-                clearFieldError(field);
-            });
-
-            reasonError.textContent = "";
-        });
-    </script>
+    <!-- EXTERNAL JAVASCRIPT -->
+    <script src="script.js" defer></script>
 
 </body>
 </html>

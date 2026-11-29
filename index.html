@@ -13,7 +13,17 @@
     <header>
         <h1>Albert Jackson</h1>
 
-        <nav aria-label="Main navigation">
+        <!-- MOBILE MENU BUTTON -->
+        <button
+            id="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav">
+            Menu
+        </button>
+
+        <!-- MAIN NAVIGATION -->
+        <nav id="site-nav" aria-label="Main navigation">
             <a href="index.html" aria-current="page">Home</a>
             <a href="projects.html">Projects / Work</a>
             <a href="about.html">About / Contact</a>
@@ -66,6 +76,9 @@
         <p>Thank you for visiting my portfolio.</p>
         <p>&copy; 2026 Albert Jackson | My Portfolio</p>
     </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js" defer></script>
 
 </body>
 </html>
