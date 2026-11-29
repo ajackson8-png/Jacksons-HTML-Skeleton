@@ -324,3 +324,89 @@ if (contactForm) {
     });
 
 }
+
+// =====================================
+// HOME PAGE INTERACTIVE DOM PLAYGROUND
+// =====================================
+
+// Requirement 1: Button changes page content
+const messageButton = document.querySelector("#change-message");
+const interactiveMessage = document.querySelector("#interactive-message");
+
+if (messageButton && interactiveMessage) {
+    messageButton.addEventListener("click", function () {
+        interactiveMessage.textContent =
+            "JavaScript is working! You just changed this content using the DOM.";
+    });
+}
+
+// Requirement 2: Style changes while typing
+const colorInput = document.querySelector("#color-input");
+const livePreview = document.querySelector("#live-preview");
+
+if (colorInput && livePreview) {
+    colorInput.addEventListener("input", function () {
+        if (colorInput.value.trim() !== "") {
+            livePreview.style.backgroundColor = "#68249f";
+            livePreview.style.borderColor = "#e6b3ff";
+            livePreview.textContent = "You typed: " + colorInput.value;
+        } else {
+            livePreview.style.backgroundColor = "#020006";
+            livePreview.style.borderColor = "#68249f";
+            livePreview.textContent =
+                "Your typing will change this box!";
+        }
+    });
+}
+
+// Requirement 3: Add and remove list items
+const listInput = document.querySelector("#list-input");
+const addItemButton = document.querySelector("#add-item");
+const dynamicList = document.querySelector("#dynamic-list");
+
+if (listInput && addItemButton && dynamicList) {
+    addItemButton.addEventListener("click", function () {
+        const itemText = listInput.value.trim();
+
+        if (itemText === "") {
+            listInput.focus();
+            return;
+        }
+
+        // Create a new list item
+        const newItem = document.createElement("li");
+
+        // Add the user's text
+        const itemTextNode = document.createTextNode(itemText);
+        newItem.appendChild(itemTextNode);
+
+        // Create a remove button
+        const removeButton = document.createElement("button");
+        removeButton.textContent = "Remove";
+        removeButton.type = "button";
+        removeButton.classList.add("remove-item");
+        removeButton.setAttribute("aria-label", "Remove " + itemText);
+
+        // Remove the item when clicked
+        removeButton.addEventListener("click", function () {
+            newItem.remove();
+        });
+
+        // Add the button to the list item
+        newItem.appendChild(removeButton);
+
+        // Add the new item to the page
+        dynamicList.appendChild(newItem);
+
+        // Clear the input
+        listInput.value = "";
+        listInput.focus();
+    });
+
+    // Allow Enter to add an item
+    listInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            addItemButton.click();
+        }
+    });
+}

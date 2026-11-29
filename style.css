@@ -700,3 +700,83 @@ a:focus-visible {
     }
 
 }
+
+/* Interactive DOM Playground */
+
+.interactive-project {
+    margin-top: 30px;
+}
+
+.interactive-feature {
+    background: #140020;
+    border: 1px solid #68249f;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.interactive-feature h3 {
+    color: #e6b3ff;
+}
+
+.interactive-feature input {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+    margin: 12px 0;
+    border: 2px solid #68249f;
+    border-radius: 6px;
+    background: #020006;
+    color: #f5edff;
+    font: inherit;
+}
+
+.interactive-feature input:focus {
+    outline: 3px solid #e6b3ff;
+    border-color: #e6b3ff;
+}
+
+.interactive-feature button {
+    padding: 10px 16px;
+    margin: 8px 5px 8px 0;
+    border: none;
+    border-radius: 6px;
+    background: #68249f;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+.interactive-feature button:hover {
+    background: #a64de0;
+}
+
+#live-preview {
+    background: #020006;
+    border: 2px solid #68249f;
+    border-radius: 8px;
+    padding: 15px;
+    transition: background-color 0.2s ease;
+}
+
+#dynamic-list li {
+    margin: 10px 0;
+    color: #f5edff;
+}
+
+.remove-item {
+    margin-left: 12px;
+    padding: 5px 10px;
+    background: #702020;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.interactive-feature button:focus-visible,
+.remove-item:focus-visible {
+    outline: 3px solid #e6b3ff;
+    outline-offset: 3px;
+}
