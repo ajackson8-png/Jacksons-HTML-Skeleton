@@ -1,16 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Albert Jackson | About</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
 </head>
+
 <body>
 
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
 
     <header>
+
         <h1>About Me</h1>
 
         <!-- MOBILE MENU BUTTON -->
@@ -19,35 +28,48 @@
             type="button"
             aria-expanded="false"
             aria-controls="site-nav">
+
             Menu
+
         </button>
 
         <!-- MAIN NAVIGATION -->
         <nav id="site-nav" aria-label="Main navigation">
+
             <a href="index.html">Home</a>
+
             <a href="projects.html">Projects</a>
+
             <a href="about.html" aria-current="page">About</a>
+
         </nav>
+
     </header>
+
 
     <main id="main-content" tabindex="-1">
 
         <!-- INTRODUCTION -->
         <section class="hero">
+
             <h2>Get to Know Me</h2>
+
             <p>
                 My name is Albert Jackson, and I am from Los Angeles,
                 California. I am an Information Technology student
                 interested in technology, cybersecurity, and personal
                 development.
             </p>
+
         </section>
+
 
         <!-- EDUCATION AND SPORTS -->
         <section class="about-layout">
 
             <!-- EDUCATION AND COMPUTER PICTURE -->
             <article class="content-card">
+
                 <h2>Education</h2>
 
                 <p>
@@ -62,10 +84,13 @@
                     alt="Computer and digital technology representing my interest in IT and cybersecurity"
                     class="about-image"
                 >
+
             </article>
+
 
             <!-- SPORTS AND TRACK PICTURE -->
             <article class="content-card">
+
                 <h2>Sports Background</h2>
 
                 <p>
@@ -80,39 +105,57 @@
                     alt="Albert Jackson during his track and field experience"
                     class="about-image"
                 >
+
             </article>
 
         </section>
 
+
         <!-- SKILLS -->
         <section class="content-card">
+
             <h2>My Skills</h2>
+
             <ul>
+
                 <li>Information Technology</li>
+
                 <li>HTML and CSS</li>
+
                 <li>Communication</li>
+
                 <li>Teamwork</li>
+
                 <li>Problem Solving</li>
+
             </ul>
+
         </section>
+
 
         <!-- GOALS -->
         <section class="content-card">
+
             <h2>My Goals</h2>
+
             <p>
                 My goal is to finish my education, continue learning
                 about cybersecurity, and build a successful career
                 in the technology field. I also want to keep growing
                 personally and professionally.
             </p>
+
         </section>
+
 
         <!-- CONTACT INFORMATION -->
         <section class="content-card">
+
             <h2>Contact Me</h2>
 
             <p>
                 Email:
+
                 <a href="mailto:ajackson8@my.campus.edu">
                     ajackson8@my.campus.edu
                 </a>
@@ -120,24 +163,33 @@
 
             <p>
                 LinkedIn:
+
                 <a
                     href="https://www.linkedin.com/in/albert-jackson-43688a421"
                     target="_blank"
                     rel="noopener noreferrer">
+
                     Visit my LinkedIn profile
+
                 </a>
             </p>
+
         </section>
+
 
         <!-- CONTACT FORM -->
         <section class="content-card">
+
             <h2>Send Me a Message</h2>
 
             <form id="contact-form" novalidate>
 
                 <!-- NAME -->
                 <div class="form-group">
-                    <label for="full-name">Full Name</label>
+
+                    <label for="full-name">
+                        Full Name
+                    </label>
 
                     <input
                         type="text"
@@ -154,11 +206,16 @@
                         class="form-error"
                         aria-live="polite">
                     </span>
+
                 </div>
+
 
                 <!-- EMAIL -->
                 <div class="form-group">
-                    <label for="email">Email Address</label>
+
+                    <label for="email">
+                        Email Address
+                    </label>
 
                     <input
                         type="email"
@@ -175,13 +232,19 @@
                         class="form-error"
                         aria-live="polite">
                     </span>
+
                 </div>
+
 
                 <!-- CONTACT REASON -->
                 <fieldset>
-                    <legend>What would you like to contact me about?</legend>
+
+                    <legend>
+                        What would you like to contact me about?
+                    </legend>
 
                     <div class="form-group">
+
                         <input
                             type="radio"
                             id="school"
@@ -190,10 +253,16 @@
                             required
                             aria-describedby="reason-error"
                         >
-                        <label for="school">School</label>
+
+                        <label for="school">
+                            School
+                        </label>
+
                     </div>
 
+
                     <div class="form-group">
+
                         <input
                             type="radio"
                             id="career"
@@ -201,10 +270,16 @@
                             value="Career"
                             aria-describedby="reason-error"
                         >
-                        <label for="career">Career</label>
+
+                        <label for="career">
+                            Career
+                        </label>
+
                     </div>
 
+
                     <div class="form-group">
+
                         <input
                             type="radio"
                             id="other"
@@ -212,19 +287,29 @@
                             value="Other"
                             aria-describedby="reason-error"
                         >
-                        <label for="other">Other</label>
+
+                        <label for="other">
+                            Other
+                        </label>
+
                     </div>
+
 
                     <span
                         id="reason-error"
                         class="form-error"
                         aria-live="polite">
                     </span>
+
                 </fieldset>
+
 
                 <!-- MESSAGE -->
                 <div class="form-group">
-                    <label for="message">Your Message</label>
+
+                    <label for="message">
+                        Your Message
+                    </label>
 
                     <textarea
                         id="message"
@@ -240,11 +325,17 @@
                         class="form-error"
                         aria-live="polite">
                     </span>
+
                 </div>
 
-                <!-- SUBMIT -->
-                <button type="submit">Submit Message</button>
 
+                <!-- SUBMIT BUTTON -->
+                <button type="submit">
+                    Submit Message
+                </button>
+
+
+                <!-- FORM STATUS -->
                 <p
                     id="form-status"
                     role="status"
@@ -252,16 +343,20 @@
                 </p>
 
             </form>
+
         </section>
 
     </main>
 
+
     <footer>
-        <p>&copy; 2026 Albert Jackson. All rights reserved.</p>
+
+        <p>
+            &copy; 2026 Albert Jackson. All rights reserved.
+        </p>
+
     </footer>
 
-    <!-- EXTERNAL JAVASCRIPT -->
-    <script src="script.js" defer></script>
-
 </body>
+
 </html>

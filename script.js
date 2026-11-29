@@ -6,7 +6,6 @@
 
 // =====================================
 // 1. MOBILE NAVIGATION
-// DOM MANIPULATION AND EVENTS
 // =====================================
 
 const menuButton = document.querySelector("#menu-toggle");
@@ -14,18 +13,18 @@ const navigation = document.querySelector("#site-nav");
 
 if (menuButton && navigation) {
 
-    // Open and close the navigation menu
+    // Open and close the mobile menu
     menuButton.addEventListener("click", function () {
 
         const isOpen = navigation.classList.toggle("nav-open");
 
-        menuButton.setAttribute("aria-expanded", isOpen);
+        menuButton.setAttribute("aria-expanded", String(isOpen));
 
         menuButton.textContent = isOpen ? "Close Menu" : "Menu";
 
     });
 
-    // Close menu after clicking a navigation link
+    // Close menu after selecting a link
     navigation.querySelectorAll("a").forEach(function (link) {
 
         link.addEventListener("click", function () {
@@ -40,11 +39,13 @@ if (menuButton && navigation) {
 
     });
 
-    // Allow users to close the menu with Escape
+    // Close menu with Escape
     document.addEventListener("keydown", function (event) {
 
-        if (event.key === "Escape" &&
-            navigation.classList.contains("nav-open")) {
+        if (
+            event.key === "Escape" &&
+            navigation.classList.contains("nav-open")
+        ) {
 
             navigation.classList.remove("nav-open");
 
@@ -69,11 +70,12 @@ const contactForm = document.querySelector("#contact-form");
 
 if (contactForm) {
 
-    // Select form elements
+    // Select form fields
     const nameInput = document.querySelector("#full-name");
     const emailInput = document.querySelector("#email");
     const messageInput = document.querySelector("#message");
 
+    // Select error messages
     const nameError = document.querySelector("#name-error");
     const emailError = document.querySelector("#email-error");
     const messageError = document.querySelector("#message-error");
@@ -248,7 +250,7 @@ if (contactForm) {
         // Prevent the page from reloading
         event.preventDefault();
 
-        // Validate every required field
+        // Validate all required fields
         const nameValid = validateName();
 
         const emailValid = validateEmail();
@@ -258,7 +260,7 @@ if (contactForm) {
         const messageValid = validateMessage();
 
 
-        // Check whether the entire form is valid
+        // Stop submission if any field is invalid
         if (
             !nameValid ||
             !emailValid ||
@@ -269,7 +271,7 @@ if (contactForm) {
             formStatus.textContent =
                 "Please fix the errors before submitting.";
 
-            // Focus the first field that needs attention
+            // Focus the first field with an error
             if (!nameValid) {
 
                 nameInput.focus();
@@ -301,9 +303,9 @@ if (contactForm) {
         // Reset the form
         contactForm.reset();
 
-        // Clear all previous error messages
-        validateName();
+        // Clear errors and reset accessibility states
         nameError.textContent = "";
+        nameInput.setAttribute("aria-invalid", "false");
 
         emailError.textContent = "";
         emailInput.setAttribute("aria-invalid", "false");
